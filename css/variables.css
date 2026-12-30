@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DESIGN TOKENS & VARIÁVEIS DE TEMA (DARK / LIGHT)
+   DESIGN TOKENS (TEMA ESCURO)
    ========================================================================== */
 
 :root {
@@ -15,25 +15,26 @@
   --border-strong: rgba(255, 255, 255, 0.16);
   --border-hover: rgba(33, 93, 31, 0.55);
 
-  --text-primary: #868686;
-  --text-secondary: #868686;
-  --text-muted: #868686;
-  --text-accent: #215D1F;
+  --text-primary: #ededed;
+  --text-secondary: #a6a6a6;
+  --text-muted: #969696;
+  /* Verde claro para textos e ícones (contraste AA); o escuro fica em fundos e bordas */
+  --text-accent: #4cb548;
 
   --accent-rgb: 33, 93, 31;
   --accent-primary: #215D1F;
   --accent-secondary: #215D1F;
-  --accent-skill: #9fa19f;
+  --accent-skill: #c8cac8;
   --accent-hover: #215D1F;
   --accent-glow: transparent;
   --accent-light: rgba(33, 93, 31, 0.12);
   --cursor-dark: #1A4A17;
 
   --badge-bg: rgba(33, 93, 31, 0.1);
-  --badge-text: #215D1F;
+  --badge-text: var(--text-accent);
   --badge-border: rgba(33, 93, 31, 0.3);
 
-  --success-color: #215D1F;
+  --success-color: var(--text-accent);
   --success-bg: rgba(33, 93, 31, 0.12);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);

@@ -2,35 +2,12 @@
    SEÇÃO DE CONTATO & RODAPÉ
    ========================================================================== */
 
-.contact-card {
-  background: linear-gradient(135deg, var(--bg-card), var(--bg-card-solid));
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 3.5rem 2.5rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-.contact-card::before {
-  content: '';
-  position: absolute;
-  top: -50px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 280px;
-  height: 140px;
-  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .contact-inner {
   position: relative;
   z-index: 1;
   max-width: 580px;
   margin: 0 auto;
+  text-align: center;
 }
 
 .github-activity {
@@ -59,7 +36,7 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--accent-primary);
+  color: var(--text-accent);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -103,7 +80,7 @@
   display: block;
   margin-bottom: 0.55rem;
   color: var(--text-muted);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -127,7 +104,7 @@
 }
 
 .github-activity-commit-title:hover {
-  color: var(--accent-primary);
+  color: var(--text-accent);
 }
 
 .github-activity-commit-meta,
@@ -135,7 +112,7 @@
   display: block;
   margin-top: 0.35rem;
   color: var(--text-muted);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
 }
 
 .github-activity-status {
@@ -150,7 +127,7 @@
 }
 
 .contact-title {
-  font-size: 2.25rem;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   margin-bottom: 1rem;
@@ -169,17 +146,18 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .copy-email-box {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-body);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  max-width: 100%;
   gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .email-address {
@@ -190,25 +168,31 @@
 }
 
 .copy-btn {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  padding: 0.45rem 0.8rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.825rem;
-  font-weight: 600;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  transition: all var(--transition-fast);
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
   font-family: inherit;
+  font-size: 0.825rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .copy-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  background: var(--bg-card-hover);
+  border-color: var(--text-accent);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--text-accent);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
 }
 
 .copy-btn.copied {
@@ -226,7 +210,7 @@
 .footer {
   border-top: 1px solid var(--border-subtle);
   padding: 2.5rem 0;
-  margin-top: 4rem;
+  margin-top: 1rem;
   font-size: 0.875rem;
   color: var(--text-muted);
 }
@@ -277,7 +261,7 @@
   transform: translateY(-1px);
   border-color: var(--accent-primary);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent-primary);
+  color: var(--text-accent);
 }
 
 .back-to-top svg {
@@ -286,17 +270,20 @@
 }
 
 .back-to-top:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--text-accent);
   outline-offset: 3px;
+}
+
+/* Espaço para o menu fixo inferior */
+@media (max-width: 860px) {
+  .footer {
+    padding-bottom: 6rem;
+  }
 }
 
 @media (max-width: 768px) {
   #github {
     padding-bottom: 0.5rem;
-  }
-
-  .contact-card {
-    padding: 2.5rem 1.25rem;
   }
 
   .github-activity {
@@ -332,7 +319,7 @@
 
   .footer {
     margin-top: 1rem;
-    padding: 1.25rem 0 1.5rem;
+    padding: 1.25rem 0 6rem;
   }
 
   .footer-content {
@@ -346,7 +333,7 @@
     height: 46px;
     border-color: rgba(var(--accent-rgb), 0.55);
     background: rgba(var(--accent-rgb), 0.24);
-    color: var(--accent-primary);
+    color: var(--text-accent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }

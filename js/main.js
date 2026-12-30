@@ -9,10 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof NavigationModule !== 'undefined') NavigationModule.init();
   if (typeof ClipboardModule !== 'undefined') ClipboardModule.init();
   if (typeof ScrollModule !== 'undefined') ScrollModule.init();
-  if (typeof TitleMarqueeModule !== 'undefined') TitleMarqueeModule.init();
   if (typeof I18nModule !== 'undefined') I18nModule.init();
   if (typeof ScrambleModule !== 'undefined') ScrambleModule.init();
   if (typeof SkillsCarouselModule !== 'undefined') SkillsCarouselModule.init();
-  if (typeof SectionGlowModule !== 'undefined') SectionGlowModule.init();
-  if (typeof ScrollBlurModule !== 'undefined') ScrollBlurModule.init();
+  if (typeof ProjectsCarouselModule !== 'undefined') ProjectsCarouselModule.init();
+  if (typeof LightBeamsModule !== 'undefined') LightBeamsModule.init();
+  if (typeof SectionTransitionModule !== 'undefined') SectionTransitionModule.init();
 });

@@ -1,5 +1,5 @@
 /**
- * Atualiza a navegação ativa e revela as seções conforme elas entram na tela.
+ * Atualiza a navegação ativa e a transição interna da capa.
  */
 const ScrollModule = {
   init() {
@@ -13,9 +13,11 @@ const ScrollModule = {
 
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
     let previousHeroProgress = null;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const updateHeroProgress = () => {
-      if (!hero || !heroIdentity || !heroIntro) return;
+      // Com movimento reduzido, os dois blocos ficam visíveis em sequência
+      if (!hero || !heroIdentity || !heroIntro || prefersReducedMotion) return;
 
       const bounds = hero.getBoundingClientRect();
       const scrollRange = Math.max(bounds.height - window.innerHeight, 1);
@@ -30,6 +32,7 @@ const ScrollModule = {
       heroIdentity.style.setProperty('--hero-identity-opacity', (1 - identityFade).toFixed(3));
       heroIdentity.style.setProperty('--hero-identity-blur', (identityFade * 12).toFixed(2));
       heroIdentity.style.setProperty('--hero-identity-offset', `${(identityFade * -32).toFixed(1)}px`);
+      heroIdentity.inert = identityFade >= 0.75;
       heroIntro.style.setProperty('--hero-intro-opacity', introReveal.toFixed(3));
       heroIntro.style.setProperty('--hero-intro-offset', `${((1 - introReveal) * 32).toFixed(1)}px`);
       heroIntro.classList.toggle('is-interactive', introReveal > 0.25);
@@ -67,37 +70,8 @@ const ScrollModule = {
       });
     };
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      sections.forEach(section => section.classList.add('is-visible'));
-    } else {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, {
-        rootMargin: '0px 0px -10% 0px',
-        threshold: 0.01
-      });
-
-      sections.forEach(section => {
-        if (section === hero) {
-          section.classList.add('is-visible');
-          return;
-        }
-        section.classList.add('section-reveal');
-        revealObserver.observe(section);
-      });
-    }
-
     window.addEventListener('scroll', scheduleActiveLinkUpdate, { passive: true });
     window.addEventListener('resize', scheduleActiveLinkUpdate);
-    if (prefersReducedMotion) {
-      heroIntro?.removeAttribute('aria-hidden');
-      if (heroIntro) heroIntro.inert = false;
-    }
     updateHeroProgress();
     updateActiveLink();
   }

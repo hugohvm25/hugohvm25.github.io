@@ -73,15 +73,30 @@ body > footer {
   position: relative;
 }
 
-.section.section-reveal {
-  opacity: 0;
-  transform: translate3d(0, 3.5rem, 0);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Transição entre seções (js/section-transition.js) */
+.has-section-transitions {
+  scroll-padding-top: 0;
 }
 
-.section.section-reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+.has-section-transitions main > .section {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--section-height, 100svh)));
+}
+
+.has-section-transitions main > .section:not(.hero) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* O fim da seção precisa ficar acima do menu fixo antes de sumir */
+@media (max-width: 860px) {
+  .has-section-transitions main > .section:not(.hero) {
+    padding-top: 5.5rem;
+    padding-bottom: 6.5rem;
+  }
 }
 
 .section-header {
@@ -91,7 +106,7 @@ body > footer {
 
 .section-tag {
   display: inline-block;
-  color: var(--accent-primary);
+  color: var(--text-accent);
   font-family: var(--font-mono);
   font-size: 0.825rem;
   font-weight: 600;
@@ -116,61 +131,18 @@ body > footer {
   margin-right: auto;
 }
 
-/* O blur acompanha os blocos de conteúdo ao entrarem na faixa inferior. */
-.scroll-blur-target {
-  will-change: filter, opacity;
-  transition: filter 0.15s ease-out, opacity 0.15s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-blur-target,
-  .section.section-reveal {
-    transition: none;
-  }
-
-  .section.section-reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (max-width: 768px), (pointer: coarse) {
-  .scroll-blur-target {
-    will-change: auto;
-    transition: none;
-  }
-}
-
-/* Glow de seção — fundo colorido conforme a seção ativa */
-#section-glow {
+/* Feixes de luz do fundo (js/light-beams.js) */
+#light-beams {
   position: fixed;
-  top: -10%;
-  left: 0;
-  right: 0;
-  height: 85vh;
-  pointer-events: none;
   z-index: 0;
-  opacity: 0;
-  background: radial-gradient(ellipse 100% 100% at 50% 0%, transparent 0%, transparent 100%);
-  transition: background 1.1s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity    0.7s ease;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Altura da tela sem a barra do navegador: não pula ao rolar no celular */
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
 }
-
-#section-glow.is-active {
-  opacity: 1;
-}
-
-/* Pulso durante a transição entre seções */
-@keyframes glow-pulse {
-  0%   { opacity: 1; }
-  40%  { opacity: 1.0; filter: brightness(1.6); }
-  100% { opacity: 1; filter: brightness(1); }
-}
-
-#section-glow.is-pulsing {
-  animation: glow-pulse 0.9s ease forwards;
-}
-
 
 @media (max-width: 768px) {
   .section {

@@ -8,39 +8,42 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: var(--radius-sm);
+  min-height: 44px;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  /* Mesmo acabamento dos ícones de contato do topo */
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: all var(--transition-fast);
-  font-family: inherit;
-  border: 1px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--text-accent);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--text-accent);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+/* Ação principal: o verde do idioma ativo no seletor */
 .btn-primary {
-  background: var(--accent-primary);
-  color: #ffffff;
-  box-shadow: 0 2px 14px var(--accent-glow);
+  border-color: rgba(var(--accent-rgb), 0.7);
+  background: rgba(var(--accent-rgb), 0.35);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover, #215D1F);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 18px var(--accent-glow);
-}
-
-.btn-outline {
-  background: var(--bg-card);
+  background: rgba(var(--accent-rgb), 0.5);
   color: var(--text-primary);
-  border-color: var(--border-strong);
-}
-
-.btn-outline:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--text-accent);
-  transform: translateY(-1px);
 }
 
 .btn-sm {
@@ -70,11 +73,10 @@
   box-shadow: none;
   transition: all var(--transition-fast);
   cursor: default;
-  opacity: 10.5;
 }
 
 .status-pill:hover {
-  color: var(--accent-hover, #215D1F);
+  color: var(--text-accent);
   background: rgba(var(--accent-rgb), 0.24);
   border-color: var(--accent-primary);
   box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.4);

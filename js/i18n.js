@@ -19,9 +19,10 @@ const I18nModule = {
 
       // Hero
       'hero.status': 'Disponível para novos projetos',
+      'hero.role': 'Desenvolvedor Full Stack com foco em back-end',
       'hero.prefix': 'Eu construo',
-      'hero.title': 'Desenvolvedor Full Stack criando produtos de alto impacto.',
-      'hero.subtitle': 'Olá, sou <strong>Hugo Verissimo de Mello</strong>. Construo aplicações web completas, escaláveis e eficientes, unindo código limpo no backend com interfaces fluidas e intuitivas no frontend.',
+      'hero.title': 'Do banco de dados à interface, crio aplicações web e mobile.',
+      'hero.subtitle': 'Olá, sou <strong>Hugo Verissimo de Mello</strong>, Analista de Tecnologia no UNIFESO. Desenvolvo APIs, bancos de dados e interfaces simples de usar.',
       'hero.btnProjects': 'Explorar Projetos',
       'hero.btnContact': 'Entrar em Contato',
       'hero.connect': 'CONECTE-SE:',
@@ -32,9 +33,9 @@ const I18nModule = {
       // Sobre
       'about.tag': 'Apresentação',
       'about.title': 'Sobre Mim',
-      'about.p1': 'Sou um desenvolvedor apaixonado por tecnologia e engenharia de software, focado em transformar problemas complexos em produtos digitais simples, eficientes e agradáveis de usar.',
-      'about.p2': 'Minha atuação abrange todo o ciclo de vida da aplicação — desde o planejamento e modelagem de bancos de dados relacionais e APIs RESTful até interfaces responsivas, acessíveis e com excelente usabilidade.',
-      'about.p3': 'Acredito que um <strong>bom software</strong> é aquele que entrega valor real, possui código compreensível e escala com sustentabilidade.',
+      'about.p1': 'Sou <strong>Cientista da Computação</strong> formado pelo Centro Universitário Serra dos Órgãos (UNIFESO), onde hoje trabalho como <strong>Analista de Tecnologia</strong> na Direção de Educação a Distância.',
+      'about.p2': 'Atuo como desenvolvedor full stack com foco em back-end, da modelagem do banco de dados e das APIs até a interface. No momento, estou me aprofundando em <strong>Node.js</strong>.',
+      'about.p3': 'Um dos meus projetos é o <strong>ConnectFeso</strong>, aplicativo que reúne mapa do campus, tour virtual 360° e um chatbot com inteligência artificial.',
       'about.card1Title': 'Frontend Moderno & Responsivo',
       'about.card1Desc': 'Criação de interfaces reativas, componentes reutilizáveis e foco total na experiência do usuário.',
       'about.card2Title': 'Backend Robusto & APIs REST',
@@ -45,18 +46,22 @@ const I18nModule = {
       // Projetos
       'projects.tag': 'Portfólio',
       'projects.title': 'Projetos em Destaque',
-      'projects.desc': 'Algumas soluções e projetos que desenvolvi com foco em usabilidade, arquitetura limpa e tecnologias modernas.',
-      'projects.p1Title': 'Gestor de Tarefas & Produtividade',
-      'projects.p1Desc': 'Aplicação web completa para acompanhamento de tarefas e métricas em tempo real, com autenticação segura JWT e dashboard interativo.',
-      'projects.p2Title': 'API de Catálogo & E-commerce',
-      'projects.p2Desc': 'API RESTful escalável projetada para gerenciar catálogos de produtos, carrinho de compras, controle de estoque e processamento de pedidos.',
-      'projects.p3Title': 'Portfólio Web Moderno',
-      'projects.p3Desc': 'Website pessoal responsivo de alta performance com temas claro e escuro dinâmicos, microinterações e zero dependências pesadas.',
+      'projects.code': 'Ver código',
+      'projects.prev': 'Projeto anterior',
+      'projects.next': 'Próximo projeto',
+      'projects.open': 'Ver projeto',
+      'projects.close': 'Fechar',
+      'projects.p1Title': 'ConnectFeso',
+      'projects.p1Desc': 'Aplicativo móvel de integração universitária, com mapa interativo do campus, tour virtual 360° e chatbot com IA.',
+      'projects.p2Title': 'Portfólio Pessoal',
+      'projects.p2Desc': 'Este site: responsivo, em português e inglês, com animações próprias e atividade do GitHub, feito sem frameworks.',
+      'projects.p3Title': 'Desafio 31 Dias',
+      'projects.p3Desc': 'Exercícios diários de programação em JavaScript, dos primeiros conceitos aos mais avançados.',
 
       // Stack
       'stack.tag': 'Competências',
       'stack.title': 'Stack & Ferramentas',
-      'stack.desc': 'Tecnologias que utilizo no dia a dia para construir soluções eficientes do frontend ao deploy.',
+      'stack.desc': 'Tecnologias que uso do banco de dados à interface.',
       'stack.catFrontend': 'Frontend',
       'stack.catBackend': 'Backend',
       'stack.catDb': 'Bancos de Dados',
@@ -66,14 +71,13 @@ const I18nModule = {
 
       // Contato
       'contact.tag': 'Contato',
-      'contact.title': 'Vamos construir algo incrível juntos?',
-      'contact.desc': 'Estou sempre aberto a novas oportunidades profissionais, projetos freelance e colaborações técnicas. Fique à vontade para me enviar uma mensagem!',
+      'contact.title': 'Vamos construir algo juntos?',
+      'contact.desc': 'Estou aberto a oportunidades profissionais, projetos freelance e colaborações técnicas. Me mande uma mensagem.',
       'contact.copy': 'Copiar',
       'contact.send': 'Enviar E-mail',
 
 
       'github.tag': 'Atualizações',
-      'github.title': 'Stack & Ferramentas',
       'github.desc': 'Resumo das movimentações de projetos no GitHub.',      
       'github.total': 'Total',
       'github.title': 'Últimas atividades do GitHub',
@@ -87,8 +91,7 @@ const I18nModule = {
       'github.updateError': 'Não foi possível atualizar todos os dados do GitHub.',
 
       // Rodapé
-      'footer.rights': '© 2026 Hugo Verissimo de Mello. Todos os direitos reservados.',
-      'footer.visits': 'Contador global de visitas'
+      'footer.rights': '© 2026 Hugo Verissimo de Mello. Todos os direitos reservados.'
     },
 
     en: {
@@ -103,9 +106,10 @@ const I18nModule = {
 
       // Hero
       'hero.status': 'Available for new projects',
+      'hero.role': 'Full Stack Developer focused on back-end',
       'hero.prefix': 'I build',
-      'hero.title': 'Full Stack Developer building high-impact digital products.',
-      'hero.subtitle': "Hello, I'm <strong>Hugo Verissimo de Mello</strong>. I build end-to-end, scalable, and efficient web applications, pairing clean backend code with fluid, intuitive frontend interfaces.",
+      'hero.title': 'From database to interface, I build web and mobile applications.',
+      'hero.subtitle': "Hello, I'm <strong>Hugo Verissimo de Mello</strong>, Technology Analyst at UNIFESO. I develop APIs, databases and easy-to-use interfaces.",
       'hero.btnProjects': 'Explore Projects',
       'hero.btnContact': 'Get in Touch',
       'hero.connect': 'CONNECT:',
@@ -116,9 +120,9 @@ const I18nModule = {
       // About
       'about.tag': 'Intro',
       'about.title': 'About Me',
-      'about.p1': 'I am a software engineer passionate about technology, focused on turning complex challenges into simple, efficient, and delightful digital experiences.',
-      'about.p2': 'My work spans the entire application lifecycle — from database schema design and secure RESTful APIs to responsive, accessible, and fast user interfaces.',
-      'about.p3': 'I believe that <strong>great software</strong> delivers real-world value, maintains code clarity, and scales sustainably.',
+      'about.p1': "I'm a <strong>Computer Science</strong> graduate from Centro Universitário Serra dos Órgãos (UNIFESO), where I now work as a <strong>Technology Analyst</strong> in the Distance Education department.",
+      'about.p2': "I'm a full stack developer focused on back-end, working from database design and APIs through to the interface. I'm currently deepening my knowledge of <strong>Node.js</strong>.",
+      'about.p3': 'One of my projects is <strong>ConnectFeso</strong>, an app that brings together a campus map, a 360° virtual tour and an AI chatbot.',
       'about.card1Title': 'Modern & Responsive Frontend',
       'about.card1Desc': 'Creating reactive interfaces, modular component systems, and laser focus on user experience.',
       'about.card2Title': 'Robust Backend & REST APIs',
@@ -129,18 +133,22 @@ const I18nModule = {
       // Projects
       'projects.tag': 'Portfolio',
       'projects.title': 'Featured Projects',
-      'projects.desc': 'Selected solutions and projects I have engineered with clean architecture, usability, and modern stacks.',
-      'projects.p1Title': 'Task & Productivity Manager',
-      'projects.p1Desc': 'Full-featured web app for real-time task tracking and metrics, featuring JWT authentication and an interactive dashboard.',
-      'projects.p2Title': 'E-Commerce & Catalog API',
-      'projects.p2Desc': 'Scalable RESTful API designed to manage product catalogs, shopping carts, inventory control, and checkout orders.',
-      'projects.p3Title': 'Modern Web Portfolio',
-      'projects.p3Desc': 'High-performance responsive personal website with dynamic dark/light themes, micro-interactions, and zero heavy dependencies.',
+      'projects.code': 'View code',
+      'projects.prev': 'Previous project',
+      'projects.next': 'Next project',
+      'projects.open': 'View project',
+      'projects.close': 'Close',
+      'projects.p1Title': 'ConnectFeso',
+      'projects.p1Desc': 'Mobile app for university life, with an interactive campus map, a 360° virtual tour and an AI chatbot.',
+      'projects.p2Title': 'Personal Portfolio',
+      'projects.p2Desc': 'This website: responsive, in Portuguese and English, with custom animations and GitHub activity, built without frameworks.',
+      'projects.p3Title': '31-Day Challenge',
+      'projects.p3Desc': 'Daily programming exercises in JavaScript, from first concepts to more advanced ones.',
 
       // Stack
       'stack.tag': 'Skills',
       'stack.title': 'Tech Stack & Tools',
-      'stack.desc': 'Technologies and workflows I use daily to engineer efficient solutions from frontend to production.',
+      'stack.desc': 'Technologies I use from database to interface.',
       'stack.catFrontend': 'Frontend',
       'stack.catBackend': 'Backend',
       'stack.catDb': 'Databases',
@@ -150,8 +158,8 @@ const I18nModule = {
 
       // Contact
       'contact.tag': 'Contact',
-      'contact.title': "Let's build something great together?",
-      'contact.desc': "I'm always open to new professional opportunities, freelance projects, and technical collaborations. Feel free to reach out!",
+      'contact.title': "Let's build something together",
+      'contact.desc': "I'm open to professional opportunities, freelance projects and technical collaborations. Send me a message.",
       'contact.copy': 'Copy',
       'contact.send': 'Send Email',
 
@@ -171,8 +179,7 @@ const I18nModule = {
       'github.updateError': 'Could not refresh all GitHub data.',
 
       // Footer
-      'footer.rights': '© 2026 Hugo Verissimo de Mello. All rights reserved.',
-      'footer.visits': 'Global page visit counter'
+      'footer.rights': '© 2026 Hugo Verissimo de Mello. All rights reserved.'
     }
   },
 

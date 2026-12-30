@@ -21,8 +21,10 @@
 
 @media (min-width: 861px) {
   main {
-    padding-left: clamp(7rem, 12vw, 11rem);
-    padding-right: clamp(3rem, 6vw, 6rem);
+    --main-left: clamp(7rem, 12vw, 11rem);
+    --main-right: clamp(3rem, 6vw, 6rem);
+    padding-left: var(--main-left);
+    padding-right: var(--main-right);
   }
 }
 
@@ -133,7 +135,7 @@
   width: 0.3rem;
   height: 0.3rem;
   border-radius: 50%;
-  background: var(--accent-primary);
+  background: var(--text-accent);
   content: '';
   opacity: 0;
   transform: translate(-0.2rem, -50%);
@@ -157,7 +159,7 @@
 }
 
 .nav-link:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--text-accent);
   outline-offset: 4px;
 }
 
@@ -195,7 +197,7 @@
   transform: translateY(-1px);
   border-color: var(--accent-primary);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent-primary);
+  color: var(--text-accent);
 }
 
 .header-social-link svg {
@@ -255,7 +257,7 @@
 }
 
 .lang-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--text-accent);
   outline-offset: 3px;
 }
 
@@ -285,7 +287,7 @@
     justify-content: space-between;
     gap: 0;
     width: min(30rem, calc(100vw - 5.25rem));
-    padding: 0.6rem 0.75rem;
+    padding: 0 0.75rem;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-full);
     background: rgba(10, 14, 11, 0.48);
@@ -295,11 +297,17 @@
     transform: translateX(-50%);
   }
 
+  /* O GitHub já tem ícone no topo; no celular o espaço vai para Contato */
+  .nav-item-github {
+    display: none;
+  }
+
   .nav-link {
     position: relative;
-    padding: 0.3rem 0.25rem;
+    min-height: 46px;
+    padding: 0 0.25rem;
     border-radius: var(--radius-full);
-    font-size: clamp(0.65rem, 2.2vw, 0.78rem);
+    font-size: clamp(0.72rem, 3.2vw, 0.85rem);
     transition:
       color var(--transition-fast);
   }
@@ -307,10 +315,10 @@
   .nav-link::after {
     position: absolute;
     right: 0.25rem;
-    bottom: 0.12rem;
+    bottom: 0.7rem;
     left: 0.25rem;
     height: 1px;
-    background: var(--accent-primary);
+    background: var(--text-accent);
     content: '';
     transform: scaleX(0);
     transform-origin: center;
@@ -325,7 +333,7 @@
   .nav-links .nav-link:active > span,
   .nav-links .nav-link:focus-visible > span,
   .nav-links .nav-link.active > span {
-    color: var(--accent-primary);
+    color: var(--text-accent);
   }
 
   .nav-links .nav-link:hover,
@@ -371,40 +379,35 @@
     gap: 0.15rem;
   }
 
-  .header-social-link {
-    width: 28px;
-    height: 28px;
+  /* Área de toque maior que o desenho */
+  .header-social-link,
+  .lang-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
   }
 
-  .header-social-link svg {
-    width: 13px;
-    height: 13px;
+  .header-social-link::after,
+  .lang-btn::after {
+    position: absolute;
+    inset: -4px -1px;
+    content: '';
   }
 
   .lang-switch {
-    padding: 2px;
+    padding: 2px 4px;
   }
 
-  .lang-switch::before {
-    width: 32px;
-  }
+}
 
-  .lang-switch[data-lang="en"]::before {
-    transform: translateX(34px);
-  }
-
-  .lang-btn {
-    width: 32px;
-    padding: 6px 3px;
-    font-size: 0.6rem;
-  }
-
-  .lang-divider {
-    font-size: 0.6rem;
-  }
-
+@media (max-width: 360px) {
   .nav-links {
-    padding: 0.55rem 0.65rem;
+    padding: 0 0.5rem;
+  }
+
+  .nav-link {
+    padding: 0 0.1rem;
+    font-size: 0.7rem;
   }
 }
 

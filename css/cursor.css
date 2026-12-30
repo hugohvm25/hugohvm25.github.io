@@ -1,3 +1,8 @@
+/* Em telas de toque o cursor não existe nem ocupa espaço */
+#cursor {
+  display: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
   html.custom-cursor-enabled,
   html.custom-cursor-enabled * {
@@ -5,6 +10,7 @@
   }
 
   #cursor {
+    display: block;
     position: fixed;
     top: 0;
     left: 0;

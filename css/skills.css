@@ -1,217 +1,133 @@
 /* ==========================================================================
-SEÇÃO TECNOLOGIAS & FERRAMENTAS (STACK) - CARROSSEL INFINITO CONTÍNUO
-Centralizado, largura reduzida, sem pausa no hover, texto verde
-========================================================================== */
-.skill-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  align-items: center;
-}
+   SEÇÃO STACK: tecnologias em espiral em volta do texto (js/skills-carousel.js)
+   ========================================================================== */
 
-.skill-group {
-  width: 100%;
-  max-width: 1300px; /* Largura reduzida */
-  margin: 0 auto;
-}
-
-.skill-group-title {
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  line-height: 1;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  text-align: center;
-  display: block;
-  width: 100%;
-}
-
-/* --------------------------------------------------------------------------
-CARROSSEL INFINITO - CENTRALIZADO E COM LARGURA REDUZIDA
--------------------------------------------------------------------------- */
+/* Sem movimento: itens parados, em várias linhas */
 .skills-carousel {
-  position: relative;
-  width: 100%;
-  margin-top: 1.5rem;
-  overflow: hidden;
   display: flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.skills-carousel-track {
-  --skills-carousel-gap: 2.5rem;
-  display: flex;
-  flex: 0 0 max-content;
-  gap: var(--skills-carousel-gap);
-  width: max-content;
-  padding-right: var(--skills-carousel-gap);
-  animation: scroll-left 40s linear infinite;
-}
-
-/* Botões de navegação do carrossel */
-.skills-carousel-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 2.5rem;
-  height: 2.5rem;
-  border: none;
-  background: rgba(0, 0, 0, 0.4);
-  color: var(--accent-primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  z-index: 10;
-  cursor: pointer;
-  transition: background 0.2s;
-  opacity: 0;
-  visibility: hidden;
-  user-select: none;
+  gap: 2rem 3rem;
 }
 
-.skills-carousel-nav svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.skills-carousel-nav:hover {
-  background: var(--accent-primary);
-  color: var(--bg-body);
-}
-
-.skills-carousel-nav:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.skills-carousel:hover .skills-carousel-nav {
-  opacity: 1;
-  visibility: visible;
-}
-
-.skills-carousel-prev {
-  left: 1rem;
-}
-
-.skills-carousel-next {
-  right: 1rem;
-}
-
-/* Botões visíveis em dispositivos maiores */
-@media (min-width: 769px) {
-  .skills-carousel-nav {
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
-@keyframes scroll-left {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-/* --------------------------------------------------------------------------
-ITEM: APENAS ÍCONE + TEXTO VERDE
--------------------------------------------------------------------------- */
-.skill-tile,
-.skill-tile *,
-.skill-tile::before,
-.skill-tile::after {
-  transition: none !important;
-  animation: none !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-  transform: none !important;
-}
-
+/* Item: logo (simpleicons.org, licença CC0) e nome */
 .skill-tile {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.6rem !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  flex-shrink: 0;
+  font-size: clamp(1.9rem, 2.8vw, 3.25rem);
+  line-height: 1;
+  text-align: center;
   white-space: nowrap;
-  width: auto !important;
-  min-width: auto !important;
-  max-width: none !important;
 }
 
-.skill-tile-content {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.6rem !important;
-  background: transparent !important;
-  padding: 0 !important;
-  margin: 0 !important;
+.skill-tile-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  color: var(--text-accent);
+  vertical-align: middle;
 }
 
-.skill-tile-icon-wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 1.25rem !important;
-  height: 1.25rem !important;
-  flex-shrink: 0;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.skill-tile-icon-wrapper svg {
-  width: 100% !important;
-  height: 100% !important;
-  color: var(--accent-primary) !important; /* Ícone verde */
-}
-
-.skill-tile-image {
-  display: none !important;
+/* Logos largos e baixos (PHP, Go, MySQL) */
+.skill-tile-icon--wide {
+  width: 1.4em;
+  height: 1.4em;
+  margin-block: -0.2em;
 }
 
 .skill-tile-name {
-  margin: 0 !important;
-  padding: 0 !important;
-  color: var(--accent-skill) !important; /* Texto verde */
-  font-size: 1.2rem !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
-  white-space: nowrap;
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--text-primary);
+  font-size: clamp(0.8rem, 1.05vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
 }
 
-/* --------------------------------------------------------------------------
-RESPONSIVO
--------------------------------------------------------------------------- */
-@media (max-width: 768px) {
-  .skill-group {
-    max-width: 100%;
-  }
-  
-  .skills-carousel-track {
-    --skills-carousel-gap: 2rem;
-    animation-duration: 24s;
-  }
-  
-  .skill-tile { gap: 0.5rem !important; }
-  .skill-tile-icon-wrapper { width: 1.1rem !important; height: 1.1rem !important; }
-  .skill-tile-name { font-size: 0.85rem !important; }
+/* Espiral ------------------------------------------------------------------ */
+
+#stack.is-animated {
+  /* De ponta a ponta da tela, com o texto bem no meio */
+  margin-right: calc(-1 * var(--main-right, 0px));
+  margin-left: calc(-1 * var(--main-left, 0px));
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .skills-carousel-track {
-    animation: none !important;
+/* Um pouco mais alta que a tela: a seção fica parada enquanto a espiral gira */
+#stack.is-animated > .container {
+  max-width: none;
+  height: 150vh;
+  height: 150svh;
+  padding: 0;
+}
+
+.is-animated .skills-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* O texto fica no centro, dentro da primeira volta */
+.is-animated .section-header {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.5rem, 34rem);
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.is-animated .skills-carousel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  /* Esmaece as quatro bordas, sem passar por trás dos menus */
+  --edge-x: 8%;
+  --edge-top: 0px;
+  --edge-bottom: 0px;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent var(--edge-x), #000 calc(var(--edge-x) + 9%), #000 calc(91% - var(--edge-x)), transparent calc(100% - var(--edge-x))),
+    linear-gradient(transparent var(--edge-top), #000 calc(var(--edge-top) + 4rem), #000 calc(100% - var(--edge-bottom) - 3rem), transparent calc(100% - var(--edge-bottom)));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent var(--edge-x), #000 calc(var(--edge-x) + 9%), #000 calc(91% - var(--edge-x)), transparent calc(100% - var(--edge-x))),
+    linear-gradient(transparent var(--edge-top), #000 calc(var(--edge-top) + 4rem), #000 calc(100% - var(--edge-bottom) - 3rem), transparent calc(100% - var(--edge-bottom)));
+  mask-composite: intersect;
+}
+
+.is-animated .skill-tile {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  will-change: transform, opacity;
+}
+
+/* Menu embaixo: a espiral some antes do topo e do menu */
+@media (max-width: 860px) {
+  .is-animated .skills-carousel {
+    --edge-x: 0%;
+    --edge-top: 3.75rem;
+    --edge-bottom: 4.25rem;
+  }
+}
+
+/* Celular deitado: só o título cabe dentro da espiral */
+@media (max-height: 480px) {
+  .is-animated .section-tag,
+  .is-animated .section-description {
+    display: none;
+  }
+
+  .is-animated .section-title {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  .is-animated .skill-tile {
+    font-size: 1.6rem;
   }
 }
